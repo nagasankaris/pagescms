@@ -48,6 +48,11 @@ content:
       - name: secondary_cta_url
         label: Secondary Button URL
         type: string
-blog:
- - title: title
-   lable: Title
+  -  name: blog
+     lable: Blog
+     type: file
+    path: src/content/blog.json
+    format: json
+    fields:
+    - title: title
+      lable: Title
