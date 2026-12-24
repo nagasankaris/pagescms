@@ -1,0 +1,270 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: site_settings
+    label: Site Settings
+    type: file
+    path: data/site-settings.json
+    fields:
+      - name: site_name
+        label: Website Name
+        type: string
+        required: true
+      - name: site_url
+        label: Website URL
+        type: string
+      - name: logo
+        label: Website Logo
+        type: image
+      - name: favicon
+        label: Favicon
+        type: image
+      - name: default_seo
+        label: Default SEO
+        component: seo
+      - name: social_links
+        label: Social Links
+        type: object
+        fields:
+          - name: linkedin
+            label: LinkedIn URL
+            type: string
+          - name: facebook
+            label: Facebook URL
+            type: string
+          - name: instagram
+            label: Instagram URL
+            type: string
+          - name: youtube
+            label: YouTube URL
+            type: string
+
+  - name: blog_posts
+    label: Blog
+    type: collection
+    path: src/content/blog
+    filename: "{primary}.md"
+    view:
+      fields: [title, published_date, author, category, draft]
+      primary: title
+      sort: [published_date, title]
+      search: [title, excerpt, category, tags]
+      default:
+        sort: published_date
+        order: desc
+    fields:
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+      - name: excerpt
+        label: Short Summary
+        type: text
+      - name: published_date
+        label: Published Date
+        type: date
+      - name: updated_date
+        label: Last Updated
+        type: date
+      - name: author
+        label: Author
+        type: string
+      - name: category
+        label: Category
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: featured_image
+        label: Featured Image
+        type: image
+      - name: featured_image_alt
+        label: Featured Image Alt Text
+        type: string
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+      - name: featured
+        label: Featured Article
+        type: boolean
+        default: false
+      - name: seo
+        label: SEO Settings
+        component: seo
+      - name: body
+        label: Article Content
+        type: rich-text
+
+  - name: case_studies
+    label: Case Studies
+    type: collection
+    path: src/content/case-studies
+    filename: "{primary}.md"
+    view:
+      fields: [title, client_name, industry, published_date, draft]
+      primary: title
+      sort: [published_date, title]
+      search: [title, client_name, industry, services]
+      default:
+        sort: published_date
+        order: desc
+    fields:
+      - name: title
+        label: Case Study Title
+        type: string
+        required: true
+      - name: client_name
+        label: Client Name
+        type: string
+      - name: industry
+        label: Industry
+        type: string
+      - name: project_summary
+        label: Project Summary
+        type: text
+      - name: challenge
+        label: Client Challenge
+        type: rich-text
+      - name: solution
+        label: Solution Provided
+        type: rich-text
+      - name: implementation
+        label: Implementation Details
+        type: rich-text
+      - name: results
+        label: Results
+        type: rich-text
+      - name: key_metrics
+        label: Key Metrics
+        type: object
+        list:
+          max: 6
+        fields:
+          - name: metric
+            label: Metric
+            type: string
+          - name: value
+            label: Value
+            type: string
+          - name: context
+            label: Context
+            type: string
+      - name: services
+        label: Services / Solutions
+        type: string
+        list: true
+      - name: cover_image
+        label: Cover Image
+        type: image
+      - name: cover_image_alt
+        label: Cover Image Alt Text
+        type: string
+      - name: gallery
+        label: Project Images
+        type: image
+        list: true
+      - name: published_date
+        label: Published Date
+        type: date
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+      - name: featured
+        label: Featured Case Study
+        type: boolean
+        default: false
+      - name: seo
+        label: SEO Settings
+        component: seo
+      - name: body
+        label: Additional Content
+        type: rich-text
+
+  - name: testimonials
+    label: Testimonials
+    type: collection
+    path: src/content/testimonials
+    filename: "{primary}.json"
+    format: json
+    view:
+      fields: [customer_name, company, designation, featured, display_order]
+      primary: customer_name
+      sort: [display_order, customer_name]
+      search: [customer_name, company, designation, quote]
+    fields:
+      - name: customer_name
+        label: Customer Name
+        type: string
+        required: true
+      - name: designation
+        label: Designation
+        type: string
+      - name: company
+        label: Company
+        type: string
+      - name: quote
+        label: Testimonial
+        type: text
+        required: true
+      - name: customer_photo
+        label: Customer Photo
+        type: image
+      - name: company_logo
+        label: Company Logo
+        type: image
+      - name: source_url
+        label: Original Review URL
+        type: string
+      - name: consent_confirmed
+        label: Permission to Publish Confirmed
+        type: boolean
+        default: false
+      - name: featured
+        label: Featured Testimonial
+        type: boolean
+        default: false
+      - name: display_order
+        label: Display Order
+        type: number
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+
+components:
+  seo:
+    type: object
+    fields:
+      - name: title
+        label: SEO Title
+        type: string
+        description: Recommended editorial target is around 50–60 characters.
+      - name: description
+        label: Meta Description
+        type: text
+        description: Write a unique, accurate summary; a common target is around 150–160 characters.
+      - name: canonical_url
+        label: Canonical URL
+        type: string
+      - name: og_title
+        label: Open Graph Title
+        type: string
+      - name: og_description
+        label: Open Graph Description
+        type: text
+      - name: og_image
+        label: Open Graph Image
+        type: image
+      - name: noindex
+        label: Prevent Search Indexing
+        type: boolean
+        default: false
+      - name: schema_type
+        label: Structured Data Type
+        type: string
+        description: For example Article, BlogPosting, or CreativeWork. The Astro site must implement the corresponding JSON-LD.
