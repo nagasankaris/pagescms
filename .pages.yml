@@ -48,3 +48,4 @@ content:
       - name: secondary_cta_url
         label: Secondary Button URL
         type: string
+blog:
