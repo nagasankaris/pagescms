@@ -49,10 +49,11 @@ content:
         label: Secondary Button URL
         type: string
   -  name: blog
-     lable: Blog
+     label: Blog
      type: file
      path: src/content/blog.json
      format: json
      fields:
      - name: title
-       lable: Title
+       label: Title
+       type: string
