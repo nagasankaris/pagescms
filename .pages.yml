@@ -1,0 +1,50 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: site_settings
+    label: Site Settings
+    type: file
+    path: src/content/site.json
+    format: json
+    fields:
+      - name: site_name
+        label: Product Name
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: description
+        label: Site Description
+        type: text
+      - name: primary_color
+        label: Primary Brand Color
+        type: string
+
+  - name: homepage
+    label: Homepage
+    type: file
+    path: src/content/homepage.json
+    format: json
+    fields:
+      - name: hero_title
+        label: Hero Heading
+        type: string
+        required: true
+      - name: hero_description
+        label: Hero Description
+        type: text
+      - name: primary_cta_text
+        label: Primary Button Text
+        type: string
+      - name: primary_cta_url
+        label: Primary Button URL
+        type: string
+      - name: secondary_cta_text
+        label: Secondary Button Text
+        type: string
+      - name: secondary_cta_url
+        label: Secondary Button URL
+        type: string
