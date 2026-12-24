@@ -51,8 +51,8 @@ content:
   -  name: blog
      lable: Blog
      type: file
-    path: src/content/blog.json
-    format: json
-    fields:
-    - title: title
-      lable: Title
+     path: src/content/blog.json
+     format: json
+     fields:
+     - title: title
+       lable: Title
