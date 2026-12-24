@@ -49,3 +49,5 @@ content:
         label: Secondary Button URL
         type: string
 blog:
+ - title: title
+   lable: Title
