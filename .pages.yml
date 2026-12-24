@@ -54,5 +54,5 @@ content:
      path: src/content/blog.json
      format: json
      fields:
-     - title: title
+     - name: title
        lable: Title
